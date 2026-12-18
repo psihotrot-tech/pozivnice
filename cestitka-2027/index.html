@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Srećna Nova 2027. Godina – Sava</title>
+<meta name="claude:search" content="Novogodišnja čestitka u toplom retro stilu. Posetilac dodirne pečat na koverti, otvori se topla soba sa jelkom i snegom, svira muzička kutija i ispisuje se čestitka sa potpisom. Animirana e-čestitka za Novu godinu.">
+<meta property="og:title" content="Srećna Nova Godina! ✨">
+<meta property="og:description" content="Mala čestitka od Save. Otvori je 💌">
+<meta name="theme-color" content="#1a0f0a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#120a07;overflow:hidden;color:#fff4e0;font-family:"Cormorant Garamond",Georgia,serif}
+/* scena: ista proporcija kao slika, prekriva ekran */
+#scene{position:fixed;left:50%;top:50%;width:max(100vw,calc(100vh*768/1344));aspect-ratio:768/1344;translate:-50% -50%;transform-origin:50% 58%;animation:kb 40s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+#scene>img,#scene>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#scene video{opacity:0;transition:opacity 1.2s}
+.lt{position:absolute;width:3.2%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;mix-blend-mode:screen;filter:blur(2px);animation:tw var(--d) ease-in-out infinite;animation-delay:var(--dl)}
+@keyframes tw{0%,100%{opacity:.15}50%{opacity:1}}
+.flame{position:absolute;left:29.4%;top:71.4%;width:13%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,200,110,.75),rgba(255,140,40,.25) 40%,transparent 70%);mix-blend-mode:screen;animation:fl .18s infinite alternate}
+@keyframes fl{from{opacity:.75;transform:scale(.96)}to{opacity:1;transform:scale(1.04)}}
+.street{position:absolute;left:29.7%;top:43%;width:9%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(255,210,130,.6),transparent 65%);mix-blend-mode:screen;animation:tw 5s ease-in-out infinite}
+.steam{position:absolute;left:47%;top:77.5%;width:7%;height:7%;translate:-50% -100%;pointer-events:none}
+.steam i{position:absolute;bottom:0;left:40%;width:30%;height:60%;border-radius:50%;background:rgba(255,255,255,.18);filter:blur(6px);animation:st 4s ease-out infinite}
+.steam i:nth-child(2){animation-delay:1.3s;left:20%}.steam i:nth-child(3){animation-delay:2.6s;left:55%}
+@keyframes st{0%{transform:translateY(0) scale(.6);opacity:0}25%{opacity:.8}100%{transform:translateY(-140%) scale(1.6);opacity:0}}
+.vig{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 60%,transparent 45%,rgba(10,5,2,.55)),linear-gradient(180deg,rgba(14,8,4,.82),rgba(14,8,4,.25) 34%,transparent 50%)}
+.grain{position:fixed;inset:-50%;pointer-events:none;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1s steps(6) infinite}
+@keyframes gr{to{transform:translate(8%,-6%)}}
+#c{position:absolute;left:21.6%;top:19.6%;width:57.4%;height:40.8%;pointer-events:none}
+/* tekst */
+#msg{position:fixed;left:0;right:0;top:calc(5vh + env(safe-area-inset-top));text-align:center;padding:0 7vw;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+#msg h1{font-family:"Great Vibes",cursive;font-weight:400;font-size:clamp(46px,13vw,84px);line-height:1.05;color:#ffe3a8;opacity:0;transform:translateY(14px);transition:1.6s}
+#msg .yr{display:block;font-family:"Cormorant Garamond",serif;font-size:.42em;letter-spacing:.35em;color:#f3c87a;margin-top:6px}
+#msg p{font-size:clamp(18px,4.8vw,24px);font-style:italic;line-height:1.45;margin-top:14px;min-height:5.6em;color:#fff4e0}
+#msg .sig{font-family:"Great Vibes",cursive;font-size:clamp(30px,8vw,44px);color:#ffe3a8;opacity:0;transition:1.4s;margin-top:4px}
+.on{opacity:1!important;transform:none!important}
+#cd{font-size:14px;letter-spacing:.28em;text-transform:uppercase;color:#f3c87a;opacity:0;transition:1.4s;margin-top:10px}
+#share{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));translate:-50% 0;border:1px solid rgba(255,227,168,.6);background:rgba(20,10,5,.55);backdrop-filter:blur(6px);color:#ffe3a8;font:500 17px "Cormorant Garamond",serif;letter-spacing:.12em;padding:12px 26px;border-radius:999px;opacity:0;transition:1.4s;cursor:pointer}
+#snd{position:fixed;right:14px;top:calc(14px + env(safe-area-inset-top));width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,227,168,.5);background:rgba(20,10,5,.5);color:#ffe3a8;font-size:16px;opacity:0;transition:1s;cursor:pointer}
+/* uvod: koverta (slika + video otvaranja) */
+#intro{position:fixed;inset:0;z-index:20;background:#2a1a10;cursor:pointer;transition:opacity 1.2s}
+#intro.out{opacity:0;pointer-events:none}
+#intro img,#intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#intro video{opacity:0}
+.ring{position:absolute;left:50%;top:50.9%;width:min(26vw,calc(26vh*900/1600*1.0));aspect-ratio:1;translate:-50% -50%;border-radius:50%;box-shadow:0 0 0 2px rgba(255,220,150,.7),0 0 30px 8px rgba(255,200,120,.45);animation:ring 2s ease-in-out infinite;pointer-events:none;transition:opacity .4s}
+@keyframes ring{0%,100%{transform:scale(.92);opacity:.35}50%{transform:scale(1.08);opacity:1}}
+.hint{position:absolute;left:0;right:0;bottom:calc(9vh + env(safe-area-inset-bottom));text-align:center;color:#ffe9c2;font-size:16px;letter-spacing:.32em;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.8);animation:pulse 2s infinite;transition:opacity .4s}
+@keyframes pulse{50%{opacity:.4}}
+#intro.open .ring,#intro.open .hint{opacity:0;animation:none}
+@media (prefers-reduced-motion:reduce){#scene,.grain,.lt,.flame{animation:none}}
+</style>
+</head>
+<body>
+
+<div id="scene">
+  <img src="scena.jpg" alt="Topla soba sa jelkom i snegom napolju">
+  <video id="vid" src="scena.mp4" muted loop playsinline preload="auto" onerror="this.remove()"></video>
+  <canvas id="c"></canvas>
+  <div class="street"></div>
+  <div class="flame"></div>
+  <div class="steam"><i></i><i></i><i></i></div>
+</div>
+<div class="vig"></div>
+<div class="grain"></div>
+
+<div id="msg">
+  <h1 id="h">Srećna Nova Godina<span class="yr">2 0 2 7</span></h1>
+  <p id="t"></p>
+  <div class="sig" id="sig">Sava</div>
+  <div id="cd"></div>
+</div>
+<button id="snd" type="button" aria-label="Zvuk">♪</button>
+<button id="share" type="button">Pošalji dalje ✨</button>
+
+<div id="intro">
+  <img id="kov" src="koverta.jpg" alt="Koverta sa pečatom">
+  <video id="iv" src="uvod.mp4" poster="koverta.jpg" muted playsinline preload="auto"></video>
+  <div class="ring"></div>
+  <div class="hint">dodirni pečat</div>
+</div>
+
+<script>
+/* ======= TEKST ČESTITKE (menjaj ovde) ======= */
+const TEKST='Neka nova godina donese toplinu doma, mir u srcu i ljude koje voliš oko stola. Zdravlje, sreću i puno lepih trenutaka u 2027!';
+/* ============================================ */
+const $=id=>document.getElementById(id);
+
+/* lampice na jelki (pozicije u % slike) */
+const L=[[50.4,41.5,'#ff3b3b'],[44.6,44.6,'#ffd34d'],[53.1,46.9,'#3bff7a'],[51.8,51.2,'#ff3b3b'],[45.2,53.7,'#4dc3ff'],[58.2,51,'#ffd34d'],[59.9,54,'#ff5a3b'],[43,58.8,'#3bff7a'],[57.9,60,'#ff3b3b'],[48.8,64.9,'#ffd34d'],[39.7,66.4,'#4dc3ff'],[61.8,68.5,'#ff3b3b'],[54.7,43.3,'#4dc3ff'],[41,49.5,'#ff3b3b'],[53.5,56.8,'#ffd34d'],[46.5,61,'#ff5a3b']];
+L.forEach(([x,y,c],i)=>{const d=document.createElement('div');d.className='lt';d.style.cssText=`left:${x}%;top:${y}%;background:radial-gradient(circle,${c},transparent 65%);--d:${1.6+Math.random()*2.4}s;--dl:${-Math.random()*3}s`;$('scene').appendChild(d)});
+
+/* sneg samo napolju, iza prozorskih okna i iza jelke */
+const cv=$('c'),cx=cv.getContext('2d');let W,H,F=[];
+/* okna u pikselima originalne slike (768x1344); kanvas pokriva x166-607, y263-811 */
+const X0=166,Y0=263,CW=441,CH=548;
+const PANES=[[170,258],[268,357],[409,498],[508,601]].flatMap(([a,b])=>[[272,399],[410,532],[544,665],[677,806]].map(([c,d])=>[a,c,b,d]));
+const TREE=[[386,452],[296,600],[250,700],[200,820],[575,820],[520,700],[478,600]];
+function rs(){const r=cv.getBoundingClientRect(),dp=Math.min(devicePixelRatio,2);W=cv.width=Math.round(r.width*dp);H=cv.height=Math.round(r.height*dp)}
+rs();addEventListener('resize',rs);
+const sx=x=>(x-X0)/CW*W,sy=y=>(y-Y0)/CH*H;
+function clip(){cx.beginPath();for(const[a,c,b,d]of PANES)cx.rect(sx(a),sy(c),sx(b)-sx(a),sy(d)-sy(c));cx.clip();
+  cx.beginPath();cx.rect(0,0,W,H);cx.moveTo(sx(TREE[0][0]),sy(TREE[0][1]));for(const[x,y]of TREE.slice(1))cx.lineTo(sx(x),sy(y));cx.closePath();cx.clip('evenodd')}
+/* tri sloja dubine: daleko sitno, srednje, blizu veće i mekše */
+function flake(z){return{x:Math.random(),y:Math.random(),z,r:z===0?.5+Math.random()*.6:z===1?1+Math.random()*1.2:2+Math.random()*1.8,
+  v:z===0?.012:z===1?.022:.035,ph:Math.random()*6.3,sw:.004+Math.random()*.01,a:z===0?.45:z===1?.7:.55,rot:Math.random()*6}}
+for(let i=0;i<140;i++)F.push(flake(0));for(let i=0;i<80;i++)F.push(flake(1));for(let i=0;i<18;i++)F.push(flake(2));
+let last=0,wind=0;
+function dot(x,y,r,a,blur){const g=cx.createRadialGradient(x,y,0,x,y,r*(blur?2.2:1.4));g.addColorStop(0,`rgba(255,253,248,${a})`);g.addColorStop(blur?.35:.55,`rgba(250,246,240,${a*.55})`);g.addColorStop(1,'rgba(250,246,240,0)');cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r*(blur?2.2:1.4),0,6.3);cx.fill()}
+function snow(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;wind=Math.sin(t/7000)*.6+Math.sin(t/2300)*.25;
+  cx.clearRect(0,0,W,H);cx.save();clip();const k=W/440;
+  for(const f of F){f.y+=f.v*dt*(1+f.z*.3)*1.6;f.x+=(wind*.006*(f.z+1)+Math.sin(t/1000*1.3+f.ph)*f.sw*.4)*dt;
+    if(f.y>1.03){f.y=-.03;f.x=Math.random()}if(f.x>1.03)f.x=-.03;if(f.x<-.03)f.x=1.03;
+    dot(f.x*W,f.y*H,f.r*k,f.a,f.z===2)}
+  cx.restore();requestAnimationFrame(snow)}
+requestAnimationFrame(snow);
+
+/* muzika: ako u folderu postoji muzika.mp3, pušta se posle otvaranja */
+let au=null;(()=>{const a=new Audio('muzika.mp3');a.loop=true;a.volume=.7;a.addEventListener('canplaythrough',()=>{window.au=au=a},{once:true});a.load()})();
+$('snd').onclick=()=>{if(!au)return;if(au.paused){au.play();$('snd').textContent='♪'}else{au.pause();$('snd').textContent='✕'}};
+
+/* odbrojavanje do ponoći */
+function cd(){const n=new Date(),ny=new Date(2027,0,1),ms=ny-n;
+  if(ms<=0){$('cd').textContent='Srećna 2027! 🥂';return}
+  const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60;
+  $('cd').textContent=d>0?`još ${d} ${d===1?'dan':'dana'} do ponoći`:`još ${h} h ${m} min do ponoći`}
+cd();setInterval(cd,30000);
+
+/* otvaranje */
+function type(el,s,i=0){if(i<=s.length){el.textContent=s.slice(0,i);setTimeout(()=>type(el,s,i+1),s[i-1]===','||s[i-1]==='.'?260:42)}else{$('sig').classList.add('on');setTimeout(()=>{$('cd').classList.add('on');$('share').classList.add('on')},900)}}
+function reveal(){const it=$('intro');if(it.classList.contains('out'))return;it.classList.add('out');
+  const v=$('vid');if(v)v.play().then(()=>v.style.opacity=1).catch(()=>{});
+  setTimeout(()=>{$('h').classList.add('on')},700);
+  setTimeout(()=>type($('t'),TEKST),2000)}
+$('intro').addEventListener('click',()=>{const it=$('intro');if(it.classList.contains('open'))return;it.classList.add('open');
+  if(window.au){au.play().catch(()=>{});$('snd').classList.add('on')}
+  const iv=$('iv');iv.style.opacity=1;
+  iv.play().then(()=>{iv.addEventListener('timeupdate',()=>{if(iv.duration&&iv.currentTime>iv.duration-.9)reveal()});iv.addEventListener('ended',reveal);setTimeout(reveal,8000)}).catch(reveal)});
+$('share').onclick=async()=>{const d={title:'Srećna Nova Godina!',text:'Mala novogodišnja čestitka za tebe ✨',url:location.href};
+  try{if(navigator.share)await navigator.share(d);else{await navigator.clipboard.writeText(location.href);$('share').textContent='Link kopiran ✓'}}catch(e){}};
+</script>
+</body>
+</html>
