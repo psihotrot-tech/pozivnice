@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cool Pozivnice – digitalne pozivnice za venčanja, krštenja i rođendane</title>
+<meta name="description" content="Digitalne pozivnice koje se otvaraju kao prava koverta. Unikatan dizajn, video otvaranja, mapa, odbrojavanje i potvrda dolaska. Gotovo za 24–48 h. Subotica i cela Srbija.">
+<meta property="og:title" content="Cool Pozivnice – pozivnica koja se otvara kao prava koverta">
+<meta property="og:description" content="Unikatne digitalne pozivnice za venčanja, krštenja i rođendane. Gotovo za 24–48 h.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2a1b1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ====== PODEŠAVANJA SU U SKRIPTI NA DNU (cene, kontakt) ====== */
+:root{--ink:#2a1b1f;--wine:#6b1f2e;--gold:#b8893b;--gold2:#d9b878;--paper:#fbf7f1;--paper2:#f3ebe0;--muted:#6f6266;--line:#e6dbcd;--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 26px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;font-family:inherit}
+.btn:active{transform:scale(.97)}
+.btn-main{background:var(--wine);color:#fff;box-shadow:0 10px 30px -10px rgba(107,31,46,.6)}
+.btn-main:hover{background:#7d2637}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn-gold{background:linear-gradient(135deg,#d9b878,#b8893b);color:#2a1b1f}
+section{padding:88px 0}
+.center{text-align:center}
+.sub{color:var(--muted);font-size:17px;max-width:620px}
+.center .sub{margin:14px auto 0}
+h2{font-size:clamp(34px,5vw,52px)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
+nav.solid{background:rgba(251,247,241,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;text-decoration:none;letter-spacing:.01em}
+.logo b{color:var(--wine);font-weight:600}
+.navlinks{display:flex;gap:26px;align-items:center;font-size:14px;font-weight:600}
+.navlinks a{text-decoration:none;opacity:.8}
+.navlinks a:hover{opacity:1}
+.navlinks .btn{padding:10px 20px;font-size:14px;opacity:1}
+@media(max-width:760px){.navlinks a:not(.btn){display:none}}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:110px 0 70px;position:relative;overflow:hidden;background:radial-gradient(1200px 600px at 85% 20%,#f1e2cf 0,transparent 60%),radial-gradient(900px 500px at 0% 100%,#f4e3e3 0,transparent 60%),var(--paper)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.hero h1{font-size:clamp(44px,7vw,82px);margin:16px 0 20px}
+.hero h1 em{font-style:italic;color:var(--wine)}
+.hero .sub{font-size:18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;font-size:13.5px;color:var(--muted);font-weight:600}
+.trust span:before{content:"✓";color:var(--gold);margin-right:7px;font-weight:800}
+.phone{justify-self:center;width:min(310px,78vw);aspect-ratio:9/19;border-radius:46px;background:#141012;padding:11px;box-shadow:0 50px 90px -30px rgba(42,27,31,.55),0 0 0 1px #3a2e31 inset;position:relative;transform:rotate(3deg)}
+.phone:before{content:"";position:absolute;top:19px;left:50%;transform:translateX(-50%);width:84px;height:24px;border-radius:20px;background:#000;z-index:3}
+.screen{width:100%;height:100%;border-radius:36px;overflow:hidden;background:#efe6da;position:relative}
+.screen video,.screen img{width:100%;height:100%;object-fit:cover;display:block}
+.screen .tap{position:absolute;left:0;right:0;bottom:26px;text-align:center;color:#fff;font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.float{position:absolute;background:#fff;border-radius:16px;padding:12px 16px;font-size:13px;font-weight:700;box-shadow:0 20px 40px -18px rgba(42,27,31,.35);display:flex;gap:10px;align-items:center;white-space:nowrap}
+.float small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+.f1{left:-70px;top:22%;transform:rotate(-3deg)}
+.f2{right:-60px;bottom:18%;transform:rotate(-3deg)}
+.dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:17px;background:var(--paper2)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr;text-align:center}.hero .sub{margin:0 auto}.cta,.trust{justify-content:center}.f1{left:-24px}.f2{right:-24px}}
+
+/* FEATURES */
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:50px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px 22px}
+.feat .ic{font-size:26px;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--paper2);margin-bottom:16px}
+.feat h3{font-size:24px;margin-bottom:6px}
+.feat p{font-size:14.5px;color:var(--muted)}
+@media(max-width:900px){.feat{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.feat{grid-template-columns:1fr}}
+
+/* STILOVI */
+.dark{background:#1e1517;color:#f6eee4}
+.dark .sub{color:#bfb0a6}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:30px}
+.chip{padding:9px 16px;border-radius:999px;border:1px solid #4a3a3e;color:#e9dccf;font-size:13.5px;font-weight:600;cursor:pointer;background:transparent;font-family:inherit}
+.chip.on{background:var(--gold2);color:#1e1517;border-color:var(--gold2)}
+.styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px;margin-top:36px}
+.st{background:#2a1f22;border-radius:26px;overflow:hidden;border:1px solid #3a2c30;display:flex;flex-direction:column}
+.st .media{aspect-ratio:9/14;position:relative;background:#3a2c30;overflow:hidden}
+.st .media img,.st .media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.st .tag{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);color:#fff;font-size:11.5px;padding:5px 11px;border-radius:999px;font-weight:600}
+.st .body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px}
+.st h3{font-size:22px;color:#fff;text-transform:capitalize}
+.st .row{display:flex;gap:8px}
+.st .row a,.st .row button{flex:1;padding:11px 8px;font-size:13px}
+.st .sw{display:flex;gap:5px}.st .sw i{width:14px;height:14px;border-radius:50%;border:1px solid rgba(255,255,255,.25)}
+.btn-line{background:transparent;color:#f6eee4;border:1px solid #5a474c}
+.more{margin-top:34px}
+
+/* KAKO */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px;counter-reset:s}
+.step{position:relative;padding:30px 24px;border-radius:var(--r);background:#fff;border:1px solid var(--line)}
+.step:before{counter-increment:s;content:counter(s);font-family:"Cormorant Garamond",serif;font-size:64px;line-height:1;color:var(--gold2);display:block;margin-bottom:8px}
+.step h3{font-size:25px;margin-bottom:6px}
+.step p{color:var(--muted);font-size:15px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* CENE */
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:16px;margin-top:50px;align-items:stretch}
+.pc{background:#fff;border:1px solid var(--line);border-radius:26px;padding:30px 20px;display:flex;flex-direction:column;position:relative}
+.pc.hot{background:linear-gradient(180deg,#2a1b1f,#3b2228);color:#f6eee4;border:0;box-shadow:0 30px 60px -30px rgba(42,27,31,.7);transform:translateY(-8px)}
+.pc .badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--gold2);color:#2a1b1f;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:999px;white-space:nowrap}
+.pc h3{font-size:27px}
+.pc .for{font-size:13.5px;color:var(--muted);margin-top:4px;min-height:42px}
+.pc.hot .for{color:#c8b8ad}
+.pc .price{font-family:"Cormorant Garamond",serif;font-size:50px;font-weight:600;margin:16px 0 2px;line-height:1}
+.pc .price small{font-family:Manrope,sans-serif;font-size:15px;font-weight:600;opacity:.7;margin-left:4px}
+.pc .from{font-size:12.5px;opacity:.65;height:18px}
+.pc ul{list-style:none;margin:18px 0 24px;display:grid;gap:9px;font-size:14.5px;flex:1}
+.pc li{padding-left:24px;position:relative}
+.pc li:before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
+.pc.hot li:before{color:var(--gold2)}
+.pc .btn{width:100%}
+.note{margin-top:28px;font-size:14px;color:var(--muted)}
+
+/* ZASTO */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:46px}
+.why .card{display:flex;gap:16px;align-items:flex-start}
+.why .ic{font-size:22px;flex:0 0 46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--paper2)}
+.why h3{font-size:22px;margin-bottom:4px}
+.why p{font-size:14.5px;color:var(--muted)}
+@media(max-width:760px){.why{grid-template-columns:1fr}}
+
+/* PORUDZBINA */
+.order{background:linear-gradient(160deg,#f3e6d6,#f7ecec);border-radius:34px;padding:56px 40px;display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+.order h2{font-size:clamp(32px,4.5vw,46px)}
+form{display:grid;gap:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{font-size:12.5px;font-weight:700;letter-spacing:.04em;display:grid;gap:6px;color:#4a3a3e}
+input,select,textarea{font:inherit;font-size:15px;padding:13px 14px;border-radius:14px;border:1px solid #dcccbb;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold2);border-color:transparent}
+.hint{font-size:13px;color:var(--muted)}
+@media(max-width:820px){.order{grid-template-columns:1fr;padding:40px 22px}.two{grid-template-columns:1fr}}
+
+/* FAQ */
+.faq{max-width:780px;margin:44px auto 0}
+details{border-bottom:1px solid var(--line);padding:20px 4px}
+summary{cursor:pointer;list-style:none;font-weight:700;font-size:16.5px;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:24px;line-height:1;color:var(--gold);transition:transform .25s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{margin-top:10px;color:var(--muted);font-size:15px}
+
+footer{background:#1e1517;color:#cbbcb1;padding:60px 0 calc(40px + env(safe-area-inset-bottom));font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}
+footer .logo{color:#fff}
+footer a{text-decoration:none;color:#f6eee4}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,250%);visibility:hidden;background:#1e1517;color:#fff;padding:14px 20px;border-radius:16px;font-size:14px;font-weight:600;z-index:99;transition:transform .35s;max-width:92vw;text-align:center;box-shadow:0 20px 40px -10px rgba(0,0,0,.4)}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+.modal{position:fixed;inset:0;z-index:120;background:rgba(30,21,23,.6);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.mbox{background:var(--paper);border-radius:28px;max-width:440px;width:100%;padding:28px 24px calc(24px + env(safe-area-inset-bottom));box-shadow:0 30px 80px -20px rgba(0,0,0,.5);animation:up .35s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+@media(min-width:600px){.modal{align-items:center}}
+.mbox h3{font-size:30px;margin-bottom:4px}
+.mbox .ok{display:inline-flex;align-items:center;gap:8px;background:#e6f2e6;color:#2d6a35;font-weight:700;font-size:13.5px;padding:7px 13px;border-radius:999px;margin-bottom:14px}
+.msteps{list-style:none;display:grid;gap:12px;margin:18px 0 22px;counter-reset:m}
+.msteps li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.msteps li:before{counter-increment:m;content:counter(m);flex:0 0 30px;height:30px;border-radius:50%;background:var(--wine);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.msteps b{color:var(--wine)}
+.mprev{background:#fff;border:1px dashed #d6c4b1;border-radius:14px;padding:12px 14px;font-size:13px;white-space:pre-wrap;color:#4a3a3e;max-height:130px;overflow:auto;margin-bottom:16px}
+.mbtns{display:grid;gap:10px}
+.mbtns .btn{width:100%}
+.mclose{background:none;border:0;color:var(--muted);font:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:6px;margin-top:4px}
+.orderhow{display:grid;gap:10px;margin-top:22px}
+.orderhow div{display:flex;gap:12px;align-items:center;font-size:14.5px;color:#4a3a3e}
+.orderhow span{flex:0 0 28px;height:28px;border-radius:50%;background:#fff;border:1.5px solid var(--wine);color:var(--wine);font-weight:800;display:grid;place-items:center;font-size:13px}
+.sticky{display:none}
+@media(max-width:760px){.sticky{display:flex;position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;transform:translateY(150%);visibility:hidden;transition:transform .3s}.sticky.on{transform:none;visibility:visible}.sticky .btn{width:100%}}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#">Cool <b>Pozivnice</b></a>
+  <div class="navlinks">
+    <a href="#stilovi">Stilovi</a><a href="#cene">Cene</a><a href="#pitanja">Pitanja</a>
+    <a class="btn btn-main" href="#poruci">Poruči</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div>
+    <div class="eyebrow">Digitalne pozivnice · Subotica · cela Srbija</div>
+    <h1>Pozivnica koja se <em>otvara</em> kao prava koverta</h1>
+    <p class="sub">Unikatan dizajn za vaše venčanje, krštenje ili rođendan. Gost dobije link, dodirne pečat, koverta se otvori, a unutra ga čeka sve: odbrojavanje, mapa, program i potvrda dolaska jednim dodirom.</p>
+    <div class="cta">
+      <a class="btn btn-main" href="#poruci">Poruči pozivnicu</a>
+      <a class="btn btn-ghost" href="#stilovi">Pogledaj stilove</a>
+    </div>
+    <div class="trust"><span>Gotovo za 24–48 h</span><span>Bez aplikacije</span><span>Mi radimo sve umesto vas</span></div>
+  </div>
+  <div style="position:relative;justify-self:center">
+    <div class="phone"><div class="screen" id="heroScreen">
+      <img id="heroImg" alt="Primer digitalne pozivnice">
+      <div class="tap">Dodirnite pečat</div>
+    </div></div>
+    <div class="float f1"><span class="dot">💌</span><div>Marko i Ana potvrdili<small>2 osobe · dolaze</small></div></div>
+    <div class="float f2"><span class="dot">⏳</span><div>Još 47 dana<small>do velikog dana</small></div></div>
+  </div>
+</div></header>
+
+<section id="sta"><div class="wrap">
+  <div class="center reveal">
+    <div class="eyebrow">Šta dobijate</div>
+    <h2>Sve što gostima treba, na jednom linku</h2>
+    <p class="sub">Bez štampe, bez dostave, bez „gde ono beše sala”. Link se šalje preko Vibera, WhatsApp-a ili poruke i otvara na svakom telefonu.</p>
+  </div>
+  <div class="feat">
+    <div class="card reveal"><div class="ic">✉️</div><h3>Animirana koverta</h3><p>Gost dodirne pečat i pozivnica se otvori uz muziku. U Premium paketu uz pravi video otvaranja.</p></div>
+    <div class="card reveal"><div class="ic">✅</div><h3>Potvrda dolaska</h3><p>Gosti odgovore jednim dodirom: broj osoba, ishrana, poruka. Vi dobijete uredan spisak.</p></div>
+    <div class="card reveal"><div class="ic">📍</div><h3>Mapa i program</h3><p>Crkva, matičar, sala, svaka lokacija sa dugmetom za navigaciju i satnicom dana.</p></div>
+    <div class="card reveal"><div class="ic">🔔</div><h3>Podsetnik gostima</h3><p>Gost doda događaj u kalendar jednim dodirom, a podsetnik stiže 7 dana i dan pre.</p></div>
+  </div>
+</div></section>
+
+<section class="dark" id="stilovi"><div class="wrap">
+  <div class="center reveal">
+    <div class="eyebrow">Galerija</div>
+    <h2>Izaberite stil, mi ga prilagodimo vama</h2>
+    <p class="sub">Svaki stil prilagođavamo vašim bojama, imenima i lokacijama. Dodirnite „Primer” da vidite celu pozivnicu na svom telefonu.</p>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="styles" id="styles"></div>
+  <div class="center more"><a class="btn btn-gold" id="galLink" href="#">Cela galerija stilova →</a></div>
+</div></section>
+
+<section id="kako"><div class="wrap">
+  <div class="center reveal">
+    <div class="eyebrow">Kako naručiti</div>
+    <h2>Tri koraka do gotove pozivnice</h2>
+  </div>
+  <div class="steps">
+    <div class="step reveal"><h3>Javite nam se</h3><p>Izaberite stil i paket i pošaljite podatke: imena, datum, lokacije i program. Formular ispod sve složi za vas.</p></div>
+    <div class="step reveal"><h3>Mi dizajniramo</h3><p>Za 24–48 h dobijate link na proveru. Dve korekcije su uključene u cenu.</p></div>
+    <div class="step reveal"><h3>Pošaljete gostima</h3><p>Prosledite link kome god želite i pratite ko dolazi. To je to.</p></div>
+  </div>
+</div></section>
+
+<section id="cene" style="background:var(--paper2)"><div class="wrap">
+  <div class="center reveal">
+    <div class="eyebrow">Cene</div>
+    <h2>Jednom platite, bez pretplate</h2>
+    <p class="sub">Cena je za ceo događaj, bez obzira na broj gostiju. Dizajn, podešavanje i dve korekcije su uključeni.</p>
+  </div>
+  <div class="prices" id="prices"></div>
+  <p class="center note">Plaćanje uplatom na račun, nakon što odobrite prvi izgled pozivnice.</p>
+</div></section>
+
+<section id="zasto"><div class="wrap">
+  <div class="center reveal">
+    <div class="eyebrow">Zašto Cool Pozivnice</div>
+    <h2>Ne šablon. Vaša pozivnica.</h2>
+  </div>
+  <div class="why">
+    <div class="card reveal"><div class="ic">🎨</div><div><h3>Unikatne ilustracije</h3><p>Dekoracije crtamo za vašu pozivnicu, u vašim bojama, a ne birate isti šablon kao još stotinu parova.</p></div></div>
+    <div class="card reveal"><div class="ic">🎬</div><div><h3>Video otvaranja</h3><p>Pečat pukne, koverta se otvori, latice polete. Prvi utisak koji gosti pamte.</p></div></div>
+    <div class="card reveal"><div class="ic">🤝</div><div><h3>Mi radimo sve</h3><p>Ne morate da učite nikakav program. Pošaljete podatke, mi vratimo gotov link.</p></div></div>
+    <div class="card reveal"><div class="ic">⛪</div><div><h3>Vaša sala, crkva ili ljubimac</h3><p>Iz fotografije naslikamo vašu salu, crkvu ili ljubimca i to postaje glavna slika pozivnice.</p></div></div>
+  </div>
+</div></section>
+
+<section id="poruci"><div class="wrap">
+  <div class="order reveal">
+    <div>
+      <div class="eyebrow">Porudžbina</div>
+      <h2>Rezervišite svoju pozivnicu</h2>
+      <p class="sub" style="margin-top:14px">Popunite šta znate, ostalo dogovaramo u porukama. Odgovaramo istog dana.</p>
+      <div class="orderhow" id="howSend"></div>
+    </div>
+    <form id="f">
+      <div class="two">
+        <label>Vrsta događaja<select id="o_tip"></select></label>
+        <label>Paket<select id="o_paket"></select></label>
+      </div>
+      <div class="two">
+        <label>Imena<input id="o_ime" placeholder="npr. Ana i Luka"></label>
+        <label>Datum događaja<input id="o_dat" type="date"></label>
+      </div>
+      <label>Stil<input id="o_stil" placeholder="npr. Santorini, ili opišite želju"></label>
+      <label>Napomena<textarea id="o_nap" placeholder="Boje, mesto, broj gostiju, posebne želje…"></textarea></label>
+      <button class="btn btn-main" type="submit" id="sendBtn">Pošalji upit</button>
+    </form>
+  </div>
+</div></section>
+
+<section id="pitanja" style="padding-top:20px"><div class="wrap">
+  <div class="center reveal"><div class="eyebrow">Česta pitanja</div><h2>Pitanja i odgovori</h2></div>
+  <div class="faq">
+    <details><summary>Da li gosti moraju nešto da instaliraju?</summary><p>Ne. Pozivnica je obična veb stranica i otvara se na svakom telefonu i računaru, direktno iz Vibera, WhatsApp-a ili poruke.</p></details>
+    <details><summary>Kako vidim ko dolazi?</summary><p>Svaka potvrda stiže u naš spisak sa imenom, brojem osoba, ishranom i porukom. Šaljemo vam ga kad god zatražite, a kompletnu listu posle roka za potvrde.</p></details>
+    <details><summary>Šta ako se nešto promeni, npr. vreme ili sala?</summary><p>Javite nam i ispravimo na istom linku. Gosti uvek vide najnovije podatke i ne morate ništa da šaljete ponovo.</p></details>
+    <details><summary>Koliko brzo dobijam pozivnicu?</summary><p>Prvi izgled za 24–48 h od kada dobijemo podatke. Za hitne slučajeve pitajte, često može i isti dan.</p></details>
+    <details><summary>Koliko dugo link radi?</summary><p>Do događaja i još najmanje godinu dana posle, kao uspomena.</p></details>
+    <details><summary>Mogu li da kombinujem stilove ili da tražim nešto potpuno svoje?</summary><p>Naravno. Opišite želju ili pošaljite sliku inspiracije, a paket „Po meri” je napravljen upravo za to.</p></details>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><a class="logo" href="#">Cool <b style="color:var(--gold2)">Pozivnice</b></a><p style="margin-top:6px">Digitalne pozivnice · Subotica</p></div>
+  <div style="display:flex;gap:22px;flex-wrap:wrap"><a id="igLink" href="#">Instagram</a><a id="galLink2" href="#">Galerija</a><a href="#cene">Cene</a><a href="#poruci">Poruči</a></div>
+</div></footer>
+
+<div class="sticky" id="sticky"><a class="btn btn-main" href="#poruci">Poruči pozivnicu</a></div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="mbox">
+  <div class="ok">✓ Poruka je kopirana</div>
+  <h3>Još samo jedan korak</h3>
+  <p class="hint">Vaša poruka je spremna. Pošaljite nam je na Instagramu:</p>
+  <ol class="msteps">
+    <li><span>Dodirnite <b>„Otvori Instagram”</b> ispod.</span></li>
+    <li><span>Dodirnite polje za poruku na dnu ekrana <b>(„Poruka…”)</b>.</span></li>
+    <li><span>Držite prst na polju i izaberite <b>„Nalepi”</b>, pa dodirnite <b>Pošalji</b>.</span></li>
+  </ol>
+  <div class="mprev" id="mprev"></div>
+  <div class="mbtns">
+    <a class="btn btn-main" id="mopen" href="#" target="_blank" rel="noopener">Otvori Instagram</a>
+    <button class="btn btn-ghost" id="mcopy" type="button">Kopiraj poruku ponovo</button>
+  </div>
+  <div class="center"><button class="mclose" id="mclose" type="button">Zatvori</button></div>
+</div></div>
+
+<script>
+/* ================== PODEŠAVANJA (menjaj samo ovde) ================== */
+const PODESAVANJA={
+  instagram:'cool_pozivnice',
+  whatsapp:'',               // npr. '381641234567' (bez + i razmaka). Ako je prazno, upit ide na Instagram.
+  galerija:'psihotrot-tech/galerija',
+  valuta:'RSD',
+  paketi:[
+    {id:'decji',naziv:'Dečji rođendan',za:'Rođendani za mališane, svi dečji stilovi',cena:2500,od:false,
+      stavke:['Animirana koverta i muzika','Odbrojavanje i mapa','Potvrda dolaska','Dodavanje u kalendar']},
+    {id:'proslava',naziv:'Krštenje i proslave',za:'Krštenje, 18. rođendan, jubilej, devojačko veče',cena:3500,od:false,
+      stavke:['Sve iz paketa Dečji','Program dana sa više lokacija','Podsetnik gostima 7 dana pre','Spisak potvrda']},
+    {id:'osnovni',naziv:'Venčanje Osnovni',za:'Elegantna pozivnica bez videa',cena:4500,od:false,
+      stavke:['Animirana koverta sa pečatom i monogramom','Crkva, matičar, sala sa navigacijom','Potvrda dolaska i ishrana','Podsetnik 7 dana i dan pre']},
+    {id:'premium',naziv:'Venčanje Premium',za:'Najtraženije: pozivnica koja oduševi',cena:7500,od:false,hot:true,
+      stavke:['Sve iz Osnovnog','Video otvaranja koverte','Živa glavna ilustracija','Stil po izboru iz galerije, u vašim bojama']},
+    {id:'pomeri',naziv:'Po meri',za:'Vaša sala, crkva ili ljubimac naslikani iz fotografije',cena:9900,od:true,
+      stavke:['Sve iz Premiuma','Unikatna ilustracija iz vaše fotografije','Potpuno nov stil po vašoj želji','Prioritetna izrada']}
+  ]
+};
+/* ===================================================================== */
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('sr-RS');
+const ETYPE={vencanje:'Venčanje',krstenje:'Krštenje',deca:'Dečji rođendan',odrasli:'Rođendan / jubilej',devojacko:'Devojačko veče',osamnaesti:'18. rođendan'};
+const [go,gr]=PODESAVANJA.galerija.split('/');
+const GAL=`https://${go}.github.io/${gr}/`;
+const IG=`https://www.instagram.com/${PODESAVANJA.instagram}/`;
+$('galLink').href=$('galLink2').href=GAL;$('igLink').href=IG;
+
+/* cene */
+$('prices').innerHTML=PODESAVANJA.paketi.map(p=>`<div class="pc reveal${p.hot?' hot':''}">${p.hot?'<span class="badge">Najpopularnije</span>':''}
+ <h3>${p.naziv}</h3><div class="for">${p.za}</div>
+ <div class="from">${p.od?'već od':''}</div><div class="price">${fmt(p.cena)}<small>${PODESAVANJA.valuta}</small></div>
+ <ul>${p.stavke.map(s=>`<li>${s}</li>`).join('')}</ul>
+ <a class="btn ${p.hot?'btn-gold':'btn-main'}" href="#poruci" data-paket="${p.id}">Izaberi</a></div>`).join('');
+document.querySelectorAll('[data-paket]').forEach(a=>a.addEventListener('click',()=>{$('o_paket').value=a.dataset.paket}));
+
+/* formular */
+$('o_tip').innerHTML=Object.values(ETYPE).map(v=>`<option>${v}</option>`).join('');
+$('o_paket').innerHTML=PODESAVANJA.paketi.map(p=>`<option value="${p.id}">${p.naziv} – ${p.od?'od ':''}${fmt(p.cena)} ${PODESAVANJA.valuta}</option>`).join('');
+$('o_paket').value='premium';
+$('howSend').innerHTML=(PODESAVANJA.whatsapp
+ ?[['1','Popunite formular (dovoljna su imena i datum)'],['2','Dodirnite „Pošalji upit”, otvoriće se WhatsApp sa gotovom porukom'],['3','Samo dodirnite Pošalji u WhatsApp-u']]
+ :[['1','Popunite formular (dovoljna su imena i datum)'],['2','Dodirnite „Pošalji upit”, mi vam pripremimo poruku'],['3','Nalepite je u Instagram poruku za @'+PODESAVANJA.instagram+' i pošaljite']]
+).map(([n,t])=>`<div><span>${n}</span>${t}</div>`).join('');
+let LAST='';
+const IGDM=`https://ig.me/m/${PODESAVANJA.instagram}`;
+$('mopen').href=IGDM;
+async function copyTxt(t){try{await navigator.clipboard.writeText(t);return true}catch(_){const a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}}
+$('mcopy').onclick=async()=>{toast(await copyTxt(LAST)?'Poruka je ponovo kopirana ✓':'Označite tekst iznad i kopirajte ga ručno')};
+$('mclose').onclick=()=>$('modal').classList.remove('on');
+$('modal').addEventListener('click',e=>{if(e.target.id==='modal')$('modal').classList.remove('on')});
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),4200)}
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const pk=PODESAVANJA.paketi.find(p=>p.id===$('o_paket').value);
+  const d=$('o_dat').value?new Date($('o_dat').value).toLocaleDateString('sr-RS'):'još nije određen';
+  const txt=`Zdravo! Želim digitalnu pozivnicu 💌
+Događaj: ${$('o_tip').value}
+Paket: ${pk.naziv}
+Imena: ${$('o_ime').value||'-'}
+Datum: ${d}
+Stil: ${$('o_stil').value||'-'}
+Napomena: ${$('o_nap').value||'-'}`;
+  if(PODESAVANJA.whatsapp){location.href=`https://wa.me/${PODESAVANJA.whatsapp}?text=${encodeURIComponent(txt)}`;return}
+  LAST=txt;const ok=await copyTxt(txt);
+  $('mprev').textContent=txt;
+  document.querySelector('#modal .ok').textContent=ok?'✓ Poruka je kopirana':'Kopirajte poruku iz okvira ispod';
+  $('modal').classList.add('on');
+});
+
+/* stilovi iz galerije */
+let ALL=[],F='sve';
+async function names(){
+  try{const r=await fetch(GAL+'stilovi.json',{cache:'no-store'});if(r.ok){const j=await r.json();if(Array.isArray(j)&&j.length)return j}}catch(_){}
+  const r=await fetch(`https://api.github.com/repos/${PODESAVANJA.galerija}/contents/stilovi`);
+  if(!r.ok)throw 0;return (await r.json()).filter(x=>x.type==='dir').map(x=>x.name);
+}
+async function loadStyles(){
+  try{
+    const ns=await names();
+    const arr=await Promise.all(ns.map(async n=>{try{const r=await fetch(`${GAL}stilovi/${n}/stil.json`,{cache:'no-store'});if(!r.ok)return null;const s=await r.json();s._dir=`${GAL}stilovi/${n}/`;return s}catch(_){return null}}));
+    ALL=arr.filter(s=>s&&s.files).sort((a,b)=>(b.created||'').localeCompare(a.created||''));
+  }catch(_){ALL=[]}
+  if(!ALL.length){$('styles').innerHTML='<p class="center" style="grid-column:1/-1;color:#bfb0a6">Galerija se trenutno učitava sporije. <a href="'+GAL+'" style="color:#d9b878">Otvorite celu galeriju →</a></p>';return}
+  const types=[...new Set(ALL.map(s=>s.etype))];
+  $('chips').innerHTML=['sve',...types].map(t=>`<button class="chip${t==='sve'?' on':''}" data-t="${t}">${t==='sve'?'Svi stilovi':ETYPE[t]||t}</button>`).join('');
+  $('chips').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{F=c.dataset.t;$('chips').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===c));render()});
+  render();
+  const h=ALL.find(s=>s.etype==='vencanje')||ALL[0];
+  const img=h.files.koverta?h._dir+h.files.koverta:'';
+  if(img)$('heroImg').src=img;
+  if(h.files.uvod){const v=document.createElement('video');Object.assign(v,{muted:true,loop:true,playsInline:true,autoplay:true,poster:img,src:h._dir+h.files.uvod});v.setAttribute('playsinline','');v.addEventListener('canplay',()=>{$('heroImg').replaceWith(v)},{once:true});v.load()}
+}
+function render(){
+  const list=ALL.filter(s=>F==='sve'||s.etype===F).slice(0,8);
+  $('styles').innerHTML=list.map(s=>{
+    const img=s.files.koverta?s._dir+s.files.koverta:'';
+    const pr=s.primer?(/^https?:/.test(s.primer)?s.primer:s._dir+s.primer):'';
+    const nm=(s.name||s.slug).replace(/[-_]/g,' ');
+    return `<div class="st reveal in"><div class="media">${img?`<img loading="lazy" src="${img}" alt="${nm}">`:''}
+      ${s.files.uvod?`<video muted loop playsinline preload="none" data-src="${s._dir+s.files.uvod}" poster="${img}"></video>`:''}
+      <span class="tag">${ETYPE[s.etype]||''}</span></div>
+      <div class="body"><h3>${nm}</h3><div class="sw"><i style="background:${s.cWine}"></i><i style="background:${s.cGold}"></i><i style="background:${s.cPaper}"></i></div>
+      <div class="row">${pr?`<a class="btn btn-line" href="${pr}" target="_blank" rel="noopener">Primer</a>`:''}<button class="btn btn-gold" data-stil="${nm}" data-et="${s.etype}">Želim ovaj</button></div></div></div>`}).join('');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{threshold:.4});
+  $('styles').querySelectorAll('video').forEach(v=>io.observe(v));
+  $('styles').querySelectorAll('[data-stil]').forEach(b=>b.onclick=()=>{
+    $('o_stil').value=b.dataset.stil;$('o_tip').value=ETYPE[b.dataset.et]||$('o_tip').value;
+    $('o_paket').value={deca:'decji',krstenje:'proslava',odrasli:'proslava',devojacko:'proslava',osamnaesti:'proslava'}[b.dataset.et]||'premium';
+    $('poruci').scrollIntoView({behavior:'smooth'});
+  });
+}
+loadStyles();
+
+/* animacije */
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+addEventListener('scroll',()=>{$('nav').classList.toggle('solid',scrollY>30);$('sticky').classList.toggle('on',scrollY>innerHeight*.8&&$('poruci').getBoundingClientRect().top>innerHeight)},{passive:true});
+</script>
+</body>
+</html>
