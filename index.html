@@ -339,6 +339,8 @@ const PODESAVANJA={
   galerija:'psihotrot-tech/galerija',
   valuta:'RSD',
   paketi:[
+    {id:'cestitka',naziv:'Praznična čestitka',za:'Nova godina, Božić, slava, rođendan – lično ili za firmu',cena:1490,od:true,
+      stavke:['Koverta koja se otvara uz video','Vaš tekst i potpis','Muzika i odbrojavanje','Sa logom firme za klijente (po dogovoru)']},
     {id:'decji',naziv:'Dečji rođendan',za:'Rođendani za mališane, svi dečji stilovi',cena:2500,od:false,
       stavke:['Animirana koverta i muzika','Odbrojavanje i mapa','Potvrda dolaska','Dodavanje u kalendar']},
     {id:'proslava',naziv:'Krštenje i proslave',za:'Krštenje, 18. rođendan, jubilej, devojačko veče',cena:3500,od:false,
@@ -354,7 +356,7 @@ const PODESAVANJA={
 /* ===================================================================== */
 const $=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString('sr-RS');
-const ETYPE={vencanje:'Venčanje',krstenje:'Krštenje',deca:'Dečji rođendan',odrasli:'Rođendan / jubilej',devojacko:'Devojačko veče',osamnaesti:'18. rođendan'};
+const ETYPE={vencanje:'Venčanje',krstenje:'Krštenje',deca:'Dečji rođendan',odrasli:'Rođendan / jubilej',devojacko:'Devojačko veče',osamnaesti:'18. rođendan',cestitka:'Čestitka'};
 const [go,gr]=PODESAVANJA.galerija.split('/');
 const GAL=`https://${go}.github.io/${gr}/`;
 const IG=`https://www.instagram.com/${PODESAVANJA.instagram}/`;
@@ -440,7 +442,7 @@ function render(){
   $('styles').querySelectorAll('video').forEach(v=>io.observe(v));
   $('styles').querySelectorAll('[data-stil]').forEach(b=>b.onclick=()=>{
     $('o_stil').value=b.dataset.stil;$('o_tip').value=ETYPE[b.dataset.et]||$('o_tip').value;
-    $('o_paket').value={deca:'decji',krstenje:'proslava',odrasli:'proslava',devojacko:'proslava',osamnaesti:'proslava'}[b.dataset.et]||'premium';
+    $('o_paket').value={cestitka:'cestitka',deca:'decji',krstenje:'proslava',odrasli:'proslava',devojacko:'proslava',osamnaesti:'proslava'}[b.dataset.et]||'premium';
     $('poruci').scrollIntoView({behavior:'smooth'});
   });
 }
